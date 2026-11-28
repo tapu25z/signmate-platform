@@ -1,0 +1,33 @@
+# Local secrets
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Java / Maven
+**/target/
+**/.idea/
+
+# Node / frontend
+**/node_modules/
+**/dist/
+**/.vite/
+
+# Python
+**/.venv/
+**/.venv-*/
+**/venv/
+**/__pycache__/
+**/*.py[cod]
+**/.pytest_cache/
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Local model outputs and generated evaluation artifacts
+**/outputs/
+**/runs/
