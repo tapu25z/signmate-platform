@@ -1,36 +1,74 @@
 # SignMate
 
-A Vietnamese sign language learning and translation platform. This repository brings the web client and its three supporting services into one workspace so they can be developed and run together.
+**Learn Vietnamese Sign Language, practice with instant feedback, and communicate with more confidence.**
 
-> **Project status:** starter workspace assembled from the upstream projects listed in [SOURCES.md](SOURCES.md). The end-to-end product still needs integration work and your own features before it is ready to present as a finished portfolio project.
+SignMate is a Vietnamese Sign Language (VSL) learning and translation platform. This repository brings the web client and three supporting services into one workspace for full-stack development.
+
+> **Project status:** This is a starter workspace assembled from existing projects. Service integration, product flows, and portfolio-specific improvements are in progress. See [SOURCES.md](SOURCES.md) for provenance and license notes.
+
+## What SignMate does
+
+- **Learn VSL:** browse sign vocabulary and follow structured lessons and learning paths.
+- **Practice signs:** use camera-based hand tracking and receive feedback on recorded gestures.
+- **Translate:** explore text or speech to sign-video output and sign-video to text workflows.
+- **Connect with people:** practice through a sign-focused peer video-call experience.
+- **Track progress:** support accounts, lesson progress, and learning activity.
+
+These capabilities are split across the existing client and service projects. They may require local models, database configuration, API credentials, and separate setup steps; see each component guide below.
 
 ## Architecture
 
-| Component | Location | Stack | Purpose |
+```mermaid
+flowchart LR
+  Learner[ Learner ] --> Web[React + Vite web client]
+  Web --> Core[Spring Boot API<br/>accounts, lessons, progress]
+  Web --> Practice[FastAPI practice evaluator<br/>video and landmark feedback]
+  Web --> Translate[FastAPI VSL translator<br/>speech, text, and video]
+```
+
+| Component | Directory | Main technologies | Local port |
 | --- | --- | --- | --- |
-| Web client | [`apps/web`](apps/web) | React, Vite, Tailwind CSS | Lessons, practice, translation, and peer features |
-| Core API | [`services/backend`](services/backend) | Java 17, Spring Boot, PostgreSQL | Accounts, lessons, and learning progress |
-| Practice evaluator | [`services/handsign`](services/handsign) | Python, FastAPI, video/landmark models | Sign practice evaluation and feedback |
-| Sign translator | [`services/translator`](services/translator) | Python, FastAPI, ML models | Speech/text to sign video and sign video to text |
+| Web client | [`apps/web`](apps/web) | React, Vite, Tailwind CSS | `5173` |
+| Core API | [`services/backend`](services/backend) | Java 17, Spring Boot, PostgreSQL | `8080` |
+| Practice evaluator | [`services/handsign`](services/handsign) | Python, FastAPI, MediaPipe, video models | `8001` |
+| VSL translator | [`services/translator`](services/translator) | Python, FastAPI, speech and video models | `8000` |
 
-## Getting started
+## Run the web client
 
-Each service currently retains its own setup guide and configuration. Start with the component README:
+Requirements: Node.js 22.13+ or 24+ and npm.
+
+```bash
+cd apps/web
+npm ci
+npm run dev
+```
+
+Open [http://localhost:5173](http://localhost:5173). This starts the web client only. To use API-backed or ML-powered flows, configure and start the related services using their individual guides:
 
 - [Web client setup](apps/web/README.md)
 - [Core API setup](services/backend/README.md)
 - [Practice evaluator setup](services/handsign/README.md)
-- [Sign translator setup](services/translator/README.md)
+- [VSL translator setup](services/translator/README.md)
 
-Copy each `.env.example` to a local `.env` where required, and use credentials and API keys that you own. Never commit secrets. Each service may have separate Python or Java requirements; use its setup instructions.
+Use your own local environment values and credentials. Copy `.env.example` files when a service requires them, and never commit real secrets.
 
-## Planned integration work
+## Repository layout
 
-- Agree on API contracts and environment-based service URLs.
-- Add a single local development workflow and health checks.
-- Connect the client flows to the APIs and document model/data requirements.
-- Add end-to-end deployment instructions, screenshots, and a demo.
+```text
+apps/web/                 React web client
+services/backend/         Spring Boot application API
+services/handsign/        Camera practice and sign evaluation
+services/translator/      Speech/text/video translation APIs
+SOURCES.md                Upstream repositories, commits, and license notes
+```
+
+## Development focus
+
+- Define stable API contracts and environment-based service URLs.
+- Connect the main learning, practice, and translation flows end to end.
+- Add a one-command local development workflow and health checks.
+- Document model and data requirements, deployment, and a product demo.
 
 ## Sources and licensing
 
-This is a combined workspace, not an official fork or an endorsement by the upstream authors. See [SOURCES.md](SOURCES.md) for original repositories and license notes. The upstream licenses and attributions remain with their respective components; this repository does not apply one new license to all included code.
+This is a combined workspace, not an official fork or endorsement by the upstream authors. Original component READMEs and license files are retained with their code. See [SOURCES.md](SOURCES.md) before redistributing or presenting upstream work as your own. No single top-level license is applied to all components.
